@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оюут-Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, trustworthy — a campus errand service for busy office workers
+   IDEA: a runner's route card — a 1 km map with three towers and a timed path
+   PICTURE: schematic map, 1 km ring, three towers, orange runner path with a moving dot and a 1-hour clock
+   COLOUR and TYPE: brand navy #2F4466 dominant, mist #E4EAF1 support, orange #F2994A accent; Manrope
+   LAYOUT: sticky nav, hero map, services, steps, trust + runner check, order form with live total, runner signup, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121926);--ink:light-dark(#1D2433,#E8EDF5);--soft:light-dark(#5B6476,#A9B4C6);
+--navy:light-dark(#2F4466,#9DB4D6);--deep:#2F4466;--mist:light-dark(#E4EAF1,#1C2638);--line:light-dark(#D3DCE8,#2B3850);
+--or:#F2994A;--or-ink:light-dark(#B8611B,#F6B077);--card:light-dark(#ffffff,#18212F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
+.brand b{color:var(--or)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn.or{background:var(--or);color:#1D2433}.btn.or:hover{background:#f5a964}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.sub{color:#D5DEEA;font-size:18px;margin:18px 0 26px;max-width:46ch}
+.hero .btn.ghost{color:#fff;border-color:#5C7699}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:#3A527A;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip b{color:var(--or)}
+.map{position:relative;aspect-ratio:1.18;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;gap:16px}
+.svc{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .price{font-size:26px;font-weight:800;color:var(--navy);white-space:nowrap}
+.card .price small{display:block;font-size:14px;color:var(--soft);font-weight:500;white-space:normal}
+.card p{color:var(--soft);font-size:15px;flex:1}
+.card .btn{margin-top:6px;min-height:42px}
+.tag{align-self:flex-start;background:var(--mist);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.mist{background:var(--mist)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:s}
+.step{position:relative;padding-top:52px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--or);color:#1D2433;font-weight:800;display:grid;place-items:center}
+.step p{color:var(--soft);font-size:15px;margin-top:6px}
+.trust{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tl .card svg{width:34px;height:34px}
+.check{background:var(--deep);color:#fff;border-radius:20px;padding:24px}
+.check p{color:#D5DEEA}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row input{flex:1 1 160px}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+.check input{background:#fff;color:#1D2433;border-color:#fff}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.badge{display:none;margin-top:16px;background:#fff;color:#1D2433;border-radius:14px;overflow:hidden}
+.badge.on{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.badge .ph{width:78px;height:96px;background:#E4EAF1;display:grid;place-items:center;font-weight:800;font-size:28px;color:#4E6A8E}
+.badge div:last-child{padding:12px 14px 12px 0}
+.badge small{color:#5B6476;display:block}
+.ok{color:#1f7a4d;font-weight:700}.bad{color:#C0392B;font-weight:700}
+.msg{margin-top:12px;font-weight:600}
+.order{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.sum{position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sum table{width:100%;border-collapse:collapse;font-size:15px}
+.sum td{padding:7px 0;border-bottom:1px solid var(--line)}
+.sum td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot td{font-size:22px;font-weight:800;border:0;padding-top:12px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.done{display:none;background:var(--mist);border-radius:14px;padding:16px;margin-top:14px}
+.done.on{display:block}
+.hist{margin-top:16px;font-size:14px}
+.hist div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0}
+.runner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.runner ul{padding-left:20px;color:var(--soft)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px;background:var(--card);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{background:var(--mist);font-weight:700}
+.cmp td:nth-child(2),.cmp th:nth-child(2){background:color-mix(in srgb,var(--or) 14%,var(--card));font-weight:700}
+.adv{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.adv .n{font-size:30px;font-weight:800;color:var(--or-ink);line-height:1}
+.ref{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.refbox{background:var(--deep);color:#fff;border-radius:20px;padding:24px}
+.refbox .code{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:.04em;margin:8px 0 14px;color:var(--or)}
+.refbox p{color:#D5DEEA}
+@media(max-width:860px){.ref{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.cmp thead{display:none}.cmp tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:4px 12px}.cmp td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.cmp td::before{content:attr(data-l);color:var(--soft);font-weight:500}.cmp th[scope=row]{background:var(--mist)}}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:30px}
+details p{color:var(--soft);margin-top:8px;max-width:70ch}
+footer{background:var(--deep);color:#D5DEEA;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.dot{offset-path:path("M118 300 C 190 250, 240 250, 300 205 S 420 150, 470 170");animation:run 6s ease-in-out infinite alternate}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none;offset-distance:60%}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .wrap,.trust,.order,.runner{grid-template-columns:minmax(0,1fr)}.sum{position:static}.links{display:none}}
+@media(max-width:600px){.two,.tl{grid-template-columns:minmax(0,1fr)}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="Оюут-Run нүүр">
+    <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#2F4466"/><circle cx="55" cy="50" r="23" fill="none" stroke="#fff" stroke-width="8.5"/><g fill="#fff"><rect x="12" y="37" width="14" height="4" rx="2"/><rect x="8" y="48" width="18" height="4" rx="2"/><rect x="12" y="59" width="14" height="4" rx="2"/></g><path d="M61 39 L72 50 L61 61" fill="none" stroke="#F2994A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Оюут<b>-Run</b></span></a>
+  <div class="links"><a href="#services">Үйлчилгээ</a><a href="#why">Давуу тал</a><a href="#how">Хэрхэн ажилладаг</a><a href="#trust">Итгэл</a><a href="#runner">Гүйгч болох</a><a href="#faq">Асуулт</a></div>
+  <a class="btn or" href="#order">Захиалах</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Жижиг ажлаа бидэнд — цагаа өөртөө</h1>
+    <p class="sub">Бичиг баримт хүргэх, банк, төрийн байгууллагад дараалалд зогсох, дэлгүүрээс юм авчрах ажлыг шалгагдсан оюутан 1 км дотор 1 цагт гүйцэтгэнэ.</p>
+    <div class="row"><a class="btn or" href="#order">Эхний гүйлт 50% хямд</a><a class="btn ghost" href="#services">Үнэ харах</a></div>
+    <div class="chips"><span class="chip"><b>1 км</b> радиус</span><span class="chip"><b>1 цаг</b> стандарт</span><span class="chip">Нэр нь ил гүйгч</span><span class="chip">Нөхөн төлбөрийн баталгаа</span></div>
+  </div>
+  <div class="map" role="img" aria-label="Шангри-Ла оффис, Сентрал Тауэр, ICC Тауэрыг хамарсан 1 км-ийн үйлчилгээний бүс, гүйгчийн зам">
+    <svg viewBox="0 0 560 475" aria-hidden="true">
+      <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A527A"/><stop offset="1" stop-color="#2B3F5F"/></linearGradient>
+      <g id="tw"><path d="M0 0 L26 -14 L52 0 L52 -96 L26 -110 L0 -96Z" fill="#E4EAF1"/><path d="M26 -14 L52 0 L52 -96 L26 -110Z" fill="#B9C8DC"/><path d="M0 -96 L26 -110 L52 -96 L26 -82Z" fill="#fff"/><g fill="#8FA5C2"><rect x="6" y="-86" width="5" height="70"/><rect x="15" y="-86" width="5" height="70"/></g></g></defs>
+      <rect x="6" y="6" width="548" height="463" rx="26" fill="url(#gr)"/>
+      <g stroke="#4B6590" stroke-width="14" stroke-linecap="round" fill="none"><path d="M20 330 L540 250"/><path d="M60 120 L520 400"/><path d="M300 20 L260 460"/></g>
+      <circle cx="290" cy="235" r="196" fill="#F2994A" fill-opacity=".07" stroke="#F2994A" stroke-width="2.5" stroke-dasharray="8 8"/>
+      <text x="415" y="66" fill="#F6B077" font-size="15" font-weight="700" font-family="Manrope, Arial, sans-serif">1 км</text>
+      <g transform="translate(92 318)"><use href="#tw" transform="scale(.9)"/></g>
+      <g transform="translate(272 222)"><use href="#tw" transform="scale(1.15)"/></g>
+      <g transform="translate(446 198)"><use href="#tw" transform="scale(.95)"/></g>
+      <path d="M118 300 C 190 250, 240 250, 300 205 S 420 150, 470 170" fill="none" stroke="#F2994A" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <g font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">
+        <rect x="40" y="330" width="122" height="28" rx="14" fill="#1D2B45"/><text x="101" y="349" text-anchor="middle">Шангри-Ла оффис</text>
+        <rect x="236" y="236" width="112" height="28" rx="14" fill="#1D2B45"/><text x="292" y="255" text-anchor="middle">Сентрал Тауэр</text>
+        <rect x="430" y="208" width="84" height="28" rx="14" fill="#1D2B45"/><text x="472" y="227" text-anchor="middle">ICC Тауэр</text>
+      </g>
+      <circle class="dot" r="9" fill="#F2994A" stroke="#fff" stroke-width="3"/>
+      <g transform="translate(96 92)"><circle r="42" fill="#fff"/><circle r="42" fill="none" stroke="#F2994A" stroke-width="7" stroke-dasharray="198 66" transform="rotate(-90)"/><text y="-2" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="20" fill="#2F4466">1 цаг</text><text y="17" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" fill="#5B6476">дотор</text></g>
+      <text x="530" y="455" text-anchor="end" fill="#8FA5C2" font-size="12" font-family="Manrope, Arial, sans-serif">схем, масштабгүй</text>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Үйлчилгээ ба үнэ</h2>
+  <p class="lead">Нэг үнэ, нуугдмал төлбөргүй. Гүйгчийн хөлс, тээвэр, битүүмжлэх уут, нөхөн төлбөрийн сан бүгд үнэд багтсан.</p>
+  <div class="grid svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+  <h2>Бусад хүргэлтээс юугаараа ялгаатай вэ?</h2>
+  <p class="lead">Хүргэлтийн апп-ууд голчлон хоол, бараа зөөдөг. Бид таны оронд хувийн жижиг ажлыг хийнэ.</p>
+  <div class="grid adv" id="advList"></div>
+  <div class="scroll"><table class="cmp stack" id="cmp"></table></div>
+  <p class="note">Харьцуулалт: Ток Ток, Uboss-ийн App Store хуудас, Монгол шуудангийн вэбсайтын мэдээлэлд үндэслэв.</p>
+</div></section>
+
+<section class="band mist" id="how"><div class="wrap">
+  <h2>Хэрхэн ажилладаг вэ?</h2>
+  <p class="lead">Захиалгаас төлбөр хүртэл зургаан алхам. Явцыг тань бүх шатанд мэдэгдэнэ.</p>
+  <div class="grid steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap grid trust">
+  <div>
+    <h2>Итгэлтэйгээр даатгана</h2>
+    <p class="lead">Таны бичиг баримт, мөнгө хэний гарт байгааг үргэлж мэдэх эрхтэй.</p>
+    <div class="tl" id="trustList"></div>
+  </div>
+  <div class="check">
+    <h3>Гүйгчийг шалгах</h3>
+    <p style="margin-top:8px">Бадж дээрх ID-г оруулж, гүйгч манайх мөн эсэхийг шалгана уу.</p>
+    <div class="row"><input id="rid" placeholder="Жишээ нь OR-001" aria-label="Гүйгчийн ID" autocomplete="off"><button class="btn or" id="ridBtn">Шалгах</button></div>
+    <div class="badge" id="badge"></div>
+    <p class="msg" id="ridMsg" aria-live="polite"></p>
+    <p class="note" style="color:#A9BBD1">Туршилтын жишээ ID: OR-001, OR-002, OR-003.</p>
+  </div>
+</div></section>
+
+<section class="band mist" id="order"><div class="wrap">
+  <h2>Захиалга өгөх</h2>
+  <p class="lead">Маягтыг бөглөхөд диспетчер 5 минутын дотор холбогдож, гүйгчийн нэр, ID-г илгээнэ.</p>
+  <div class="grid order">
+    <form id="f" novalidate>
+      <label for="svcSel">Үйлчилгээ</label>
+      <select id="svcSel"></select>
+      <div class="two">
+        <div><label for="from">Хаанаас (байршил, давхар, өрөө)</label>
+          <select id="from"><option>Сентрал Тауэр</option><option>Шангри-Ла оффис</option><option>ICC Тауэр</option><option>Бусад (1 км дотор)</option></select></div>
+        <div><label for="room">Давхар, өрөө</label><input id="room" placeholder="12 давхар, 1205"></div>
+      </div>
+      <label for="to">Хаашаа, эсвэл аль байгууллагад</label>
+      <input id="to" placeholder="Жишээ нь Хаан банк, Сүхбаатар дүүргийн салбар">
+      <label for="task">Юу хийх вэ?</label>
+      <textarea id="task" placeholder="Гэрээний эх хувийг хүлээлгэн өгч, гарын үсэг зуруулж авчрах"></textarea>
+      <div class="two">
+        <div><label for="when">Хэзээ</label><select id="when"><option>Яг одоо</option><option>Өнөөдөр 12:00–14:00</option><option>Өнөөдөр 14:00–18:00</option><option>Маргааш 09:00–12:00</option></select></div>
+        <div><label for="phone">Утас</label><input id="phone" inputmode="tel" placeholder="8 оронтой дугаар"></div>
+      </div>
+      <label for="code">Урамшууллын код</label>
+      <div class="row" style="margin-top:0"><input id="code" placeholder="ЭХЛЭЛ50" autocomplete="off"><button type="button" class="btn ghost" id="codeBtn">Хэрэглэх</button></div>
+      <p class="msg" id="codeMsg" aria-live="polite"></p>
+      <p class="msg bad" id="err" aria-live="polite"></p>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Таны захиалга</h3>
+      <table><tbody id="sumBody"></tbody></table>
+      <button class="btn or" style="width:100%;margin-top:16px" id="send">Захиалга баталгаажуулах</button>
+      <p class="note">Төлбөрийг гүйлт дууссаны дараа QPay эсвэл дансаар төлнө.</p>
+      <div class="done" id="done"></div>
+      <div class="hist" id="hist"></div>
+    </aside>
+  </div>
+  <p class="note">Энэ бол сургалтын төслийн туршилтын хувилбар. Захиалга одоогоор диспетчерт илгээгдэхгүй, зөвхөн таны хөтөч дээр хадгалагдана.</p>
+</div></section>
+
+<section class="band" id="invite"><div class="wrap ref">
+  <div>
+    <h2>Хамт ажиллагчаа урь</h2>
+    <p class="lead" style="margin-bottom:14px">Захиалга өгсний дараа танд урилгын код олгоно. Хамт ажиллагч тань тэр кодоор анхны захиалгаа өгөхөд та хоёулаа нэг гүйлтийг 50% хямд авна.</p>
+    <ul style="padding-left:20px;color:var(--soft)"><li>Код нь НАЙЗ-1234 хэлбэртэй</li><li>Урьсан хүн бүрт нэг удаагийн 50% хөнгөлөлт</li><li>Захиалгын маягтын "Урамшууллын код" хэсэгт оруулна</li></ul>
+  </div>
+  <div class="refbox" aria-live="polite">
+    <h3>Таны урилгын код</h3>
+    <div class="code" id="myCode">—</div>
+    <p id="myCodeNote">Эхний захиалгаа өгсний дараа код энд гарна.</p>
+    <button class="btn or" id="copyCode" style="margin-top:14px" disabled>Код хуулах</button>
+    <p class="msg" id="copyMsg"></p>
+  </div>
+</div></section>
+
+<section class="band mist" id="runner"><div class="wrap grid runner">
+  <div>
+    <h2>Оюутан гүйгч болох</h2>
+    <p class="lead" style="margin-bottom:14px">Хичээлийн завсар, өөрт тохирох цагаар хотын төвд ажиллаж орлого олоорой.</p>
+    <ul><li>Гүйлт бүрт 3,600₮ (Шуурхай гүйлтэд 5,000₮), дараалалд цаг тутамд 6,000₮</li><li>Брэндтэй хантааз, нэрийн бадж, битүүмжлэх уут үнэгүй олгоно</li><li>2 цагийн сургалт, хөлсөөр ажиллах гэрээ</li><li>Ээлжээ хичээлийн хуваарьтайгаа тааруулна</li></ul>
+  </div>
+  <form class="card" id="rf" novalidate>
+    <h3>Бүртгүүлэх</h3>
+    <label for="rn">Овог нэр</label><input id="rn">
+    <div class="two"><div><label for="rs">Сургууль, курс</label><input id="rs" placeholder="СЭЗИС, 2-р курс"></div><div><label for="rp">Утас</label><input id="rp" inputmode="tel"></div></div>
+    <label for="rt">Боломжтой цаг</label><select id="rt"><option>Өдөр бүр 12:00–14:00</option><option>Даваа, Лхагва, Баасан</option><option>Мягмар, Пүрэв</option><option>Уян хатан</option></select>
+    <button class="btn or" style="margin-top:16px">Бүртгүүлэх</button>
+    <p class="msg" id="rmsg" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2>Түгээмэл асуулт</h2>
+  <div id="faqList" style="margin-top:12px"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="color:#fff">Оюут<span style="color:#F2994A">-Run</span></b> · Шангри-Ла оффис, Сентрал Тауэр, ICC Тауэр · Ажлын өдөр 09:00–18:00</div>
+  <div>МКТ221 Маркетингийн үндэс, Бие даалт 2 · СЭЗИС · 2026</div>
+</div></footer>
+
+<script>
+{
+const fmt=n=>n.toLocaleString('en-US').replace(/,/g,',')+'₮';
+const S=[
+ {id:'basic',n:'Run Энгийн',t:'Хамгийн их сонгогддог',p:7900,u:'гүйлт',d:'1 км дотор 1 цагт. Бичиг баримт, илгээмж, дэлгүүр, хоол, кофе.',single:true},
+ {id:'fast',n:'Run Шуурхай',t:'Яаралтай',p:9900,u:'гүйлт',d:'30 минутын дотор гүйцэтгэнэ. Хурал, гэрээний яаралтай баримтад.',single:true},
+ {id:'queue',n:'Run Дараалал',t:'Цаг хэмнэнэ',p:10900,u:'1 цаг хүртэл',d:'Банк, нотариат, төрийн байгууллагад таны оронд дараалалд зогсоно.',single:true},
+ {id:'pack',n:'Run Багц-10',t:'12.7% хямд',p:69000,u:'сард 10 гүйлт',d:'Нэг гүйлт 6,900₮. Сар бүр жижиг ажил ихтэй хүнд.',single:false},
+ {id:'office',n:'Run Оффис',t:'Байгууллагад',p:210000,u:'сард 30 гүйлт',d:'Нэг гүйлт 7,000₮. Нэхэмжлэхээр төлж, сарын тайлан авна.',single:false}];
+const ST=[['Захиалах','QR карт, утас эсвэл энэ маягтаар.'],['Хуваарилах','Диспетчер хамгийн ойр гүйгчийг сонгоно.'],['Хүлээн авах','Баримтыг битүүмжилж, гүйлтийн хуудас бөглөнө.'],['Гүйцэтгэх','Явцыг тань мессежээр мэдэгдэнэ.'],['Хүлээлгэх','Фото болон гарын үсгээр баталгаажуулна.'],['Төлөх, үнэлэх','QPay, дансаар төлж, 1–5 одоор үнэлнэ.']];
+const icon={id:'<svg viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>',
+ seal:'<svg viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/><circle cx="12" cy="13" r="2.4" fill="#F2994A"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>'};
+const TR=[['id','Нэр нь ил гүйгч','Бадж дээр нэр, зураг, ID, QR бий. Гүйгчийн нэрийг урьдчилан илгээнэ.'],['seal','Битүүмжилсэн уут','Баримтыг наалттай уутанд хийж, дугаартай наалтаар битүүмжилнэ.'],['shield','Нөхөн төлбөр','Эд зүйл алдагдах, гэмтэхэд нөхөн төлбөрийн сангаас төлнө.'],['cam','Фото баталгаа','Хүлээлгэн өгсөн мөчийн зураг, цагийг танд илгээнэ.']];
+const R={'OR-001':['Б.Анужин','СЭЗИС, Санхүү, 2-р курс',4.9],'OR-002':['Т.Тэмүүлэн','СЭЗИС, Маркетинг, 3-р курс',4.8],'OR-003':['Г.Номин','СЭЗИС, Нягтлан бодох бүртгэл, 2-р курс',5.0]};
+const FQ=[['1 км-ээс хол газар явах уу?','Эхний шатанд зөвхөн Шангри-Ла оффис, Сентрал Тауэр, ICC Тауэрын 1 км радиуст үйлчилнэ. Ингэснээр 1 цагийн стандартаа барина.'],
+ ['Мөнгө, үнэт зүйл даатгаж болох уу?','Болно. Гүйгч битүүмжилсэн уутаар авч, хүлээлгэн өгөхдөө фото болон гарын үсгээр баталгаажуулна. Алдагдал гарвал нөхөн төлбөрийн сангаас төлнө.'],
+ ['Хоцорвол яах вэ?','Run Энгийн 1 цагаас, Run Шуурхай 30 минутаас хэтэрвэл тухайн гүйлтийн төлбөрийн 50%-ийг буцаана.'],
+ ['Байгууллагаараа төлж болох уу?','Run Оффис гэрээгээр сар бүр нэхэмжлэх илгээж, гүйлт тус бүрийн тайланг гаргаж өгнө.'],
+ ['Гүйгчид хэрхэн сонгогддог вэ?','Оюутны үнэмлэх, иргэний үнэмлэхийг шалгаж, ярилцлага, 2 цагийн сургалтад хамруулж, гэрээ байгуулна.']];
+const ADV=[['1','Хувийн ажил','Дэлгүүр орох, дараалалд зогсох, бичиг баримт гардуулах зэрэг хүргэлтийн апп-ууд хийдэггүй ажлыг гүйцэтгэнэ.'],
+ ['2','1 цагт багтана','Зөвхөн 1 км-ийн дотор үйлчилдэг тул захиалгыг 1 цагт, шуурхай гүйлтийг 30 минутад гүйцэтгэнэ.'],
+ ['3','Итгэлтэй даатгана','Гүйгчийн нэр, мэдээлэл ил, баримтыг битүүмжилсэн уутанд хийж, алдагдвал нөхөн төлнө.'],
+ ['4','Оюутныг дэмжинэ','Захиалга бүр оюутанд хичээлийн завсараар орлого олох боломж олгоно.']];
+const CMP=[['','Оюут-Run','Ток Ток','Uboss','Монгол шуудан'],
+ ['Гол чиглэл','Хувийн жижиг ажил','Хоол, хүнс хүргэлт','Жолоочоор хүргэлт','Захидал, илгээмж'],
+ ['Хугацаа','1 км-т 1 цаг; 30 минутын сонголт','1–3 цаг','Шуурхай','Салбараар дамжина'],
+ ['Гүйцэтгэгчийн мэдээлэл','Нэр, ID, QR шалгалт','Явц хянах','Бүртгэлтэй жолооч','Байгууллага'],
+ ['Нөхөн төлбөр','Тийм','Зарласан баталгаа олдоогүй','Зарласан баталгаа олдоогүй','Журмын дагуу'],
+ ['Захиалга','Вэбсайт, QR, утас','Апп','Апп','Салбар']];
+const $=id=>document.getElementById(id);
+$('svc').innerHTML=S.map(s=>`<div class="card"><span class="tag">${s.t}</span><h3>${s.n}</h3><div class="price">${fmt(s.p)} <small>/ ${s.u}</small></div><p>${s.d}</p><button class="btn ${s.single?'or':'ghost'}" data-s="${s.id}">${s.single?'Захиалах':'Багц авах'}</button></div>`).join('');
+$('advList').innerHTML=ADV.map(([n,h,p])=>`<div class="card"><span class="n">${n}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('cmp').innerHTML='<thead><tr>'+CMP[0].map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+CMP.slice(1).map(r=>'<tr>'+r.map((c,i)=>i?`<td data-l="${CMP[0][i]}">${c}</td>`:`<th scope="row">${c}</th>`).join('')+'</tr>').join('')+'</tbody>';
+$('steps').innerHTML=ST.map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('trustList').innerHTML=TR.map(([i,h,p])=>`<div class="card">${icon[i]}<h3>${h}</h3><p>${p}</p></div>`).join('');
+$('faqList').innerHTML=FQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('svcSel').innerHTML=S.map(s=>`<option value="${s.id}">${s.n} — ${fmt(s.p)}</option>`).join('');
+let promo=false,promoName='';
+function sum(){const s=S.find(x=>x.id===$('svcSel').value);const disc=promo&&s.single?Math.round(s.p/2):0;
+ $('sumBody').innerHTML=`<tr><td>${s.n}</td><td>${fmt(s.p)}</td></tr><tr><td>Хаанаас</td><td>${$('from').value}</td></tr><tr><td>Хэзээ</td><td>${$('when').value}</td></tr>`+(disc?`<tr><td>${promoName.startsWith('НАЙЗ')?'Урилгын':'ЭХЛЭЛ50'} хөнгөлөлт</td><td>−${fmt(disc)}</td></tr>`:'')+`<tr class="tot"><td>Нийт</td><td>${fmt(s.p-disc)}</td></tr>`;
+ if(promo&&!s.single)$('codeMsg').innerHTML='<span class="bad">Энэ код зөвхөн нэг удаагийн гүйлтэд хүчинтэй.</span>';else if(promo)$('codeMsg').innerHTML='<span class="ok">'+(promoName.startsWith('НАЙЗ')?'Урилгын код хүчинтэй: 50% хямдарлаа.':'Эхний гүйлт 50% хямдарлаа.')+'</span>';
+ return{s,total:s.p-disc}}
+['svcSel','from','when'].forEach(i=>$(i).addEventListener('change',sum));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{$('svcSel').value=b.dataset.s;sum();$('order').scrollIntoView()}));
+$('codeBtn').addEventListener('click',()=>{const c=$('code').value.trim().toUpperCase();promo=(c==='ЭХЛЭЛ50'||/^НАЙЗ-\d{4}$/.test(c));promoName=c;if(!promo)$('codeMsg').innerHTML=c?'<span class="bad">Ийм код олдсонгүй.</span>':'';sum()});
+let H=[];try{H=JSON.parse(localStorage.getItem('or-orders')||'[]')}catch(e){}
+let MY='';try{MY=localStorage.getItem('or-ref')||''}catch(e){}
+function showRef(){if(!MY)return;$('myCode').textContent=MY;$('myCodeNote').textContent='Энэ кодыг хамт ажиллагчдадаа илгээгээрэй.';$('copyCode').disabled=false}
+$('copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MY);$('copyMsg').textContent='Хуулагдлаа.'}catch(e){$('copyMsg').textContent='Хуулах боломжгүй байна. Кодыг гараар хуулна уу: '+MY}});
+function hist(){$('hist').innerHTML=H.length?'<b>Миний захиалгууд</b>'+H.slice(-4).reverse().map(o=>`<div><span>${o.no} · ${o.n}</span><span>${fmt(o.t)}</span></div>`).join(''):''}
+$('send').addEventListener('click',e=>{e.preventDefault();const ph=$('phone').value.replace(/\D/g,'');
+ if(!$('task').value.trim()){$('err').textContent='Юу хийхийг бичнэ үү.';$('task').focus();return}
+ if(ph.length!==8){$('err').textContent='Утасны дугаар 8 оронтой байна.';$('phone').focus();return}
+ $('err').textContent='';const {s,total}=sum();const no='OR-'+String(Date.now()).slice(-5);
+ H.push({no,n:s.n,t:total});try{localStorage.setItem('or-orders',JSON.stringify(H))}catch(e){}
+ $('done').className='done on';$('done').innerHTML=`<b>Захиалга ${no} бүртгэгдлээ.</b><br>${s.n} · ${$('from').value} · ${$('when').value}<br>Төлөх дүн: <b>${fmt(total)}</b>. Диспетчер ${ph.slice(0,4)}-${ph.slice(4)} дугаарт 5 минутад холбогдоно.`;
+ if(!MY){MY='НАЙЗ-'+String(1000+Math.floor(Math.random()*9000));try{localStorage.setItem('or-ref',MY)}catch(e){}}
+ $('done').innerHTML+=`<br>Таны урилгын код: <b>${MY}</b>`;showRef();
+ hist()});
+$('ridBtn').addEventListener('click',()=>{const k=$('rid').value.trim().toUpperCase();const r=R[k];const b=$('badge');
+ if(r){b.className='badge on';b.innerHTML=`<div class="ph">${r[0].split('.')[1][0]}</div><div><b>${r[0]}</b><small>${r[1]}</small><small>ID: ${k} · Үнэлгээ ${r[2].toFixed(1)} / 5</small><span class="ok">✓ Баталгаажсан гүйгч</span></div>`;$('ridMsg').textContent=''}
+ else{b.className='badge';$('ridMsg').innerHTML=k?'<span style="color:#F6B077">Ийм ID-тай гүйгч бүртгэлгүй байна. Үйлчилгээ авахаас татгалзаж, бидэнд мэдэгдэнэ үү.</span>':''}});
+$('rid').addEventListener('keydown',e=>{if(e.key==='Enter')$('ridBtn').click()});
+$('rf').addEventListener('submit',e=>{e.preventDefault();const n=$('rn').value.trim();$('rmsg').innerHTML=n?`<span class="ok">Баярлалаа, ${n.replace(/[<>&"']/g,'')}! Ярилцлагын цагийг мессежээр илгээнэ.</span>`:'<span class="bad">Нэрээ оруулна уу.</span>'});
+sum();hist();showRef();
+}
+</script>
+</body>
+</html>
